@@ -1,0 +1,247 @@
+{
+  "checked": "2026-12-16",
+  "coverage": "31 visible Stake Originals plus Zoo from event documentation; not a full list of every third-party Stake title",
+  "originals": [
+    {
+      "name": "Dice",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Limbo",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Crash",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Primedice",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Slide",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Pump",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Drill",
+      "family": "threshold",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Mines",
+      "family": "grid-or-path",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Plinko",
+      "family": "grid-or-path",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Dragon Tower",
+      "family": "grid-or-path",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Moles",
+      "family": "grid-or-path",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Chicken",
+      "family": "grid-or-path",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Snakes",
+      "family": "grid-or-path",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Keno",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Wheel",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Darts",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Diamonds",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Rock Paper Scissors",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Flip",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Tarot",
+      "family": "draw-or-selection",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Zoo",
+      "family": "draw-or-selection",
+      "inventory_evidence": "event documentation",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Blackjack",
+      "family": "cards-and-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Hilo",
+      "family": "cards-and-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "first simulations",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Baccarat",
+      "family": "cards-and-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Roulette",
+      "family": "cards-and-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Video Poker",
+      "family": "cards-and-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Tome of Life",
+      "family": "slots-and-payout-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Blue Samurai",
+      "family": "slots-and-payout-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Scarab Spin",
+      "family": "slots-and-payout-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Cases",
+      "family": "slots-and-payout-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Packs",
+      "family": "slots-and-payout-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    },
+    {
+      "name": "Bars",
+      "family": "slots-and-payout-tables",
+      "inventory_evidence": "public Popular view",
+      "phase": "catalog first; exact modeling only after variant verification",
+      "implementation_status": "planned"
+    }
+  ],
+  "other_catalog_examples": {
+    "peer-to-peer": [
+      "Stake Poker"
+    ],
+    "live_game_shows": [
+      "Crazy Time",
+      "Ice Fishing",
+      "Lightning Roulette",
+      "Monopoly Live",
+      "Lightning Storm"
+    ],
+    "third_party_slots": [
+      "Sweet Bonanza",
+      "Gates of Olympus",
+      "Sugar Rush"
+    ]
+  }
+}
