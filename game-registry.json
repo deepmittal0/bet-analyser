@@ -1,230 +1,262 @@
 {
   "checked": "2026-12-16",
-  "coverage": "31 visible Stake Originals plus Zoo from event documentation; not a full list of every third-party Stake title",
+  "coverage": "31 titles visible in the public Stake Originals Popular listing and one fictional extra (Zoo). These teaching experiments omit actual paytables and third-party variants.",
   "originals": [
     {
       "name": "Dice",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "dice",
+      "guide": "A roll is checked against a range. Moving the boundary changes how often the event happens. Past rolls do not move that boundary."
     },
     {
       "name": "Limbo",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "limbo",
+      "guide": "A random multiplier is compared with a target. A larger target is reached less often. A rare high value tells you little about the next draw."
     },
     {
       "name": "Crash",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "crash",
+      "guide": "A rising multiplier stops at a random endpoint. A fixed threshold can be tested on completed rounds. Recent early stops do not make a long round due."
     },
     {
       "name": "Primedice",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "primedice",
+      "guide": "A roll can fall inside or outside selected intervals. Count the included values once, even where intervals overlap."
     },
     {
       "name": "Slide",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "slide",
+      "guide": "A result is compared with a multiplier target. The animation shows the result. Measuring the length of earlier slides cannot identify the next one."
     },
     {
       "name": "Pump",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "pump",
+      "guide": "Each pump risks a pop. Surviving a step can change the mix of remaining steps within one round. A fresh round resets that information."
     },
     {
       "name": "Drill",
       "family": "threshold",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "drill",
+      "guide": "Depth is tied to a random endpoint. Very deep outcomes are rare and can distort the average in a short sample."
     },
     {
       "name": "Mines",
       "family": "grid-or-path",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "mines",
+      "guide": "Hazards occupy different tiles. Each safe reveal leaves the same number of hazards in fewer unrevealed spaces. A previous board gives no map of a new board."
     },
     {
       "name": "Plinko",
       "family": "grid-or-path",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "plinko",
+      "guide": "Different left and right paths can end in the same bin. Many paths lead to the middle, while only one leads to each extreme in a symmetric board."
     },
     {
       "name": "Dragon Tower",
       "family": "grid-or-path",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "dragon",
+      "guide": "A path must survive successive rows. Multiply the conditional chances for each row to get the chance of completing the path."
     },
     {
       "name": "Moles",
       "family": "grid-or-path",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "moles",
+      "guide": "Hidden positions are reshuffled for each round. The number of occupied holes affects the chance of a hit. A hit at a particular hole does not mark it for later rounds."
     },
     {
       "name": "Chicken",
       "family": "grid-or-path",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "chicken",
+      "guide": "A path has hidden obstacles. A sequence of safe steps within a path changes what remains. Starting a new path discards that information."
     },
     {
       "name": "Snakes",
       "family": "grid-or-path",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "snakes",
+      "guide": "Two dice determine movement. Totals are uneven because there are six ways to make seven and only one to make two."
     },
     {
       "name": "Keno",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "keno",
+      "guide": "Selected numbers are compared with a draw of distinct numbers. A number already drawn cannot reappear in the same draw. This restriction resets next round."
     },
     {
       "name": "Wheel",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "wheel",
+      "guide": "A spin selects a sector. Count sectors by outcome and check their weights before assuming different labels are equally likely."
     },
     {
       "name": "Darts",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "darts",
+      "guide": "An impact has a radius and angle. The fraction of the board covered by a ring only equals its hit chance if points are uniform by area."
     },
     {
       "name": "Diamonds",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "diamonds",
+      "guide": "Gems form groups by color. Any matching pair is much more common than matching a specific color in two fixed positions."
     },
     {
       "name": "Rock Paper Scissors",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "rps",
+      "guide": "There are three possible replies to a fixed gesture. Whether ties are counted or removed changes the reported success rate."
     },
     {
       "name": "Flip",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "flip",
+      "guide": "A sequence of fair flips can contain long streaks. Each new independent flip still has the same chance of heads."
     },
     {
       "name": "Tarot",
       "family": "draw-or-selection",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "tarot",
+      "guide": "Three cards contribute factors to a product. A single low factor can offset high ones. Equal-looking cards may have different draw weights."
     },
     {
       "name": "Zoo",
       "family": "draw-or-selection",
-      "inventory_evidence": "event documentation",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "inventory_evidence": "legacy example only, current listing unverified",
+      "implementation_status": "fictional demo",
+      "id": "zoo",
+      "guide": "Fictional extra from the original index. Drawing with replacement allows a species to repeat, while drawing without replacement changes the pool."
     },
     {
       "name": "Blackjack",
       "family": "cards-and-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "blackjack",
+      "guide": "Opening cards, later decisions and dealer rules affect the hand. The demo counts only a natural opening. Missing one does not mean losing the hand."
     },
     {
       "name": "Hilo",
       "family": "cards-and-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "first simulations",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "hilo",
+      "guide": "The visible rank affects how many higher and lower ranks exist. Tie rules matter. Comparing different starting ranks can hide this effect."
     },
     {
       "name": "Baccarat",
       "family": "cards-and-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "baccarat",
+      "guide": "Card values are added modulo ten. A starting eight or nine is a natural. The result of a full hand also depends on the other side and drawing rules."
     },
     {
       "name": "Roulette",
       "family": "cards-and-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "roulette",
+      "guide": "A zero pocket means red and black together do not cover every outcome. A series of reds does not change the pockets on a fresh spin."
     },
     {
       "name": "Video Poker",
       "family": "cards-and-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "poker",
+      "guide": "Held cards change which draws help the hand. Within a deck the next card depends on cards already removed. A fresh shuffle resets the deck."
     },
     {
       "name": "Tome of Life",
       "family": "slots-and-payout-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "tome",
+      "guide": "Reel symbols can trigger features. Seeing one special symbol and qualifying for a bonus are different events with different probabilities."
     },
     {
       "name": "Blue Samurai",
       "family": "slots-and-payout-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "samurai",
+      "guide": "A payline depends on the position of matching symbols. Counting any match on the screen overstates the chance of a particular line."
     },
     {
       "name": "Scarab Spin",
       "family": "slots-and-payout-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "scarab",
+      "guide": "Reel combinations and features use a payout table. Counting the number of distinct symbols alone does not tell you their weights."
     },
     {
       "name": "Cases",
       "family": "slots-and-payout-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "cases",
+      "guide": "An item comes from a weighted table. A long list of rare items need not carry much total probability. Add their weights to measure the full category."
     },
     {
       "name": "Packs",
       "family": "slots-and-payout-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "packs",
+      "guide": "A pack contains several draws. Repeats can occur. The chance of at least one rare card differs from the chance on just one draw."
     },
     {
       "name": "Bars",
       "family": "slots-and-payout-tables",
       "inventory_evidence": "public Popular view",
-      "phase": "catalog first; exact modeling only after variant verification",
-      "implementation_status": "planned"
+      "implementation_status": "fictional demo",
+      "id": "bars",
+      "guide": "A group of bars can contain several rare results. Counting groups with at least one rare result differs from counting individual rare bars."
     }
   ],
   "other_catalog_examples": {
@@ -243,5 +275,10 @@
       "Gates of Olympus",
       "Sugar Rush"
     ]
-  }
+  },
+  "sources": [
+    "https://stake.com/casino/group/stake-originals?sort=popular",
+    "https://stake.com/provably-fair/game-events",
+    "https://stake.com/provably-fair/implementation"
+  ]
 }

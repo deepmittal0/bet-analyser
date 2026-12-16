@@ -1,10 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bet Analyser</title><link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="casino.js"></script><script defer src="sports.js"></script><script defer src="app.js"></script></head>
-<body><header><img alt="" src="icons/48.png" width="44" height="44"><div><h1>Bet Analyser</h1><p>SIMULATION ONLY · NO REAL MONEY</p></div></header>
-<nav aria-label="Labs"><button data-view="casino" aria-pressed="true">Games</button><button data-view="sport" aria-pressed="false">Football</button><button data-view="notes" aria-pressed="false">Notebook</button></nav>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bet Analyser</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="casino.js"></script>
+  <script defer src="benchmark.js"></script>
+  <script defer src="sports.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+<header>
+  <img alt="" src="icons/48.png" width="44" height="44">
+  <div><h1>Bet Analyser</h1><p>OFFLINE · SIMULATION ONLY</p></div>
+</header>
+<nav aria-label="Labs">
+  <button data-view="casino" aria-pressed="true">Games</button>
+  <button data-view="lab" aria-pressed="false">Agents</button>
+  <button data-view="sport" aria-pressed="false">Football</button>
+  <button data-view="notes" aria-pressed="false">Notebook</button>
+</nav>
 <main>
-<section id="casino"><article><div class="kicker">GAMES LAB</div><h2>Pattern or just a streak?</h2><p>Run fictional rounds to compare expected odds with observed outcomes. These models do not reproduce or predict live games.</p>
-<form id="cf"><label for="game">Demo game</label><select id="game"></select><div class="pair"><label>Round count<input id="rounds" type="number" min="20" max="20000" value="2000" required></label><label>Random seed<input id="seed" type="number" min="0" max="4294967295" value="42" required></label></div><label for="history">Optional outcome history · W/L</label><input id="history" maxlength="350" placeholder="W L L L W L"><button class="primary">Run demo</button></form><div id="game-result" aria-live="polite"></div><button class="quiet" type="button" id="save-game" disabled>Save demo to notebook</button></article>
-<article><h2>Game catalog</h2><p>32 reference cards. Eight have playable simulations of generic probability models. Other entries are rules references only.</p><label for="lookup">Find a game</label><input type="search" id="lookup" placeholder="e.g. Dragon Tower"><ul id="catalog"></ul></article></section>
+<section id="casino">
+  <article>
+    <div class="kicker">GAME GUIDE · 32 DEMOS</div>
+    <h2>What counts as a hit?</h2>
+    <label for="game" class="small">Choose a game</label>
+    <select id="game"></select>
+    <p id="guide"></p>
+    <div class="callout" id="event-rule"></div>
+    <button type="button" id="compare" class="primary">Test 5 agents over 100 runs →</button>
+    <p class="small">Fictional events only. W means the event occurred and L means it did not. No live odds or payouts.</p>
+  </article>
+  <article>
+    <div class="kicker">SINGLE SIMULATION</div>
+    <h2>How common is a streak?</h2>
+    <form id="cf">
+      <div class="pair">
+        <label>Rounds<input id="rounds" type="number" min="20" max="20000" value="2000" required></label>
+        <label>Random seed<input id="seed" type="number" min="0" max="4294967295" value="42" required></label>
+      </div>
+      <label for="history">Optional W/L history</label>
+      <input id="history" maxlength="12000" placeholder="W L L L W L" autocomplete="off">
+      <button class="primary">Run demo</button>
+    </form>
+    <div id="game-result" aria-live="polite"></div>
+    <button class="quiet" type="button" id="save-game" disabled>Save demo to notebook</button>
+  </article>
+  <article>
+    <h2>Browse by game or concept</h2>
+    <p class="small">31 titles from the public Stake Originals listing, plus Zoo as a fictional example. Third-party games and live variants are outside this collection.</p>
+    <label for="lookup">Find a guide</label>
+    <input type="search" id="lookup" placeholder="Try Dragon Tower or cards">
+    <ul id="catalog"></ul>
+  </article>
+</section>
+<section id="lab" hidden>
+  <article>
+    <div class="kicker">NEXT-EVENT TEST</div>
+    <h2>Can history beat the base rate?</h2>
+    <form id="test-form">
+      <label for="scenario" class="small">Test data</label>
+      <select id="scenario">
+        <option value="history">Replay a W/L history</option>
+        <option value="pattern">Artificial pattern · alternating W/L</option>
+      </select>
+      <p id="test-rule" class="small"></p>
+      <label id="seed-field">Starting seed<input id="test-seed" type="number" min="0" max="4294967295" required value="42"></label>
+      <label hidden id="replay-field">Completed outcomes, oldest first
+        <textarea autocomplete="off" spellcheck="false" id="sequence" rows="3" maxlength="12000" placeholder="51–2,000 W/L outcomes"></textarea>
+      </label>
+      <button class="primary" id="run-tests">Run 100 simulations</button>
+    </form>
+  </article>
+  <article id="report-card" hidden>
+    <div id="report" aria-live="polite"></div>
+    <div class="buttons">
+      <button type="button" class="quiet" id="export-scores">Export CSV</button>
+      <button type="button" class="quiet" id="save-test">Save summary</button>
+    </div>
+  </article>
+  <article>
+    <details>
+      <summary>How the agents learn</summary>
+      <p>Each agent estimates the chance of W before seeing the next outcome. It predicts W at 50% or above. The first 50 outcomes train the agents and are never scored.</p>
+      <p><b>Base rate</b> always uses the demo probability. For replay it freezes a smoothed estimate from the first 50 outcomes.</p>
+      <p><b>Frequency</b> uses all previous outcomes. <b>Recent 20</b> only uses the latest 20. Both add one W and one L to avoid extreme estimates.</p>
+      <p><b>Transitions</b> learns what followed the previous outcome. <b>Last three</b> uses the last three together. Both blend sparse counts with the overall frequency.</p>
+      <p><b>Ensemble</b> combines these four forecasts, giving more weight to agents with smaller past probability errors.</p>
+    </details>
+    <details>
+      <summary>Why can 95% be misleading?</summary>
+      <p>If just five in 100 rounds contain a rare event, always predicting L scores 95% accuracy but detects zero events. Balanced accuracy gives equal weight to W and L, so this strategy scores 50%.</p>
+      <p>Try Cases and then the artificial pattern. Only the latter deliberately links successive outcomes. Accuracy measures event classification, not earnings.</p>
+    </details>
+    <details>
+      <summary>Can past results reveal the next round?</summary>
+      <p>In an independent model, the next event keeps the same probability after any streak. A revealed server seed can help verify completed rounds where the provider supports it. The earlier hash does not reveal upcoming results.</p>
+      <p>This lab uses local, repeatable simulations. It cannot read a live game, recover secret seeds or place wagers.</p>
+    </details>
+  </article>
+</section>
 <section id="sport" hidden><article><div class="kicker">FOOTBALL LAB</div><h2>Forecast & replay</h2><p id="sport-status"></p><label for="csv">Import one competition’s results CSV</label><input type="file" accept=".csv,text/csv" id="csv"><p class="small">Columns: Date, HomeTeam, AwayTeam, FTHG, FTAG. The file stays on this device.</p><form id="sf"><div class="pair"><label>Home team<select id="home"></select></label><label>Away team<select id="away"></select></label></div><label>Forecast cutoff date<input id="date" type="date" required></label><p class="small">Only completed results before this date count. Change it to replay an earlier forecast.</p><button class="primary">Analyse fixture</button></form><div aria-live="polite" id="sports-result"></div><div class="buttons"><button class="quiet" id="backtest" type="button">Run rolling backtest</button><button class="quiet" type="button" id="save-sport" disabled>Save forecast</button></div><div id="backtest-result" aria-live="polite"></div></article></section>
 <section id="notes" hidden><article><div class="kicker">PRIVATE ON THIS DEVICE</div><h2>Notebook</h2><p>Saved fictional runs and football analysis. Nothing is sent to a server.</p><div id="entries" aria-live="polite"></div><button class="quiet" id="export" type="button">Export JSON</button></article></section>
 </main><footer>No sportsbook connections, recommendations or wagers. <a href="privacy.html" target="_blank">Privacy</a></footer></body></html>

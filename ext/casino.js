@@ -19,6 +19,7 @@
   }
   const int=(r,n)=>Math.floor(r()*n);
   const models={
+    ...(typeof module==='object' ? require('./events.js') : root.ExtraEvents),
     dice: {
       title:'Dice', assumption:'Toy model: 100 equally likely faces labelled 1–100. W means the face is 50 or lower.',
       p:0.5, event:r=>int(r,100)<50
@@ -96,21 +97,31 @@
     }
     return Math.min(1,Math.max(0,absorbed));
   }
-  function run(id,rounds,seed,history=''){
+  function describe(id){
     if(!Object.prototype.hasOwnProperty.call(models,id))throw Error('Choose a supported simulation.');
+    const {title,assumption,p}=models[id];
+    return {title,assumption,theoretical:p};
+  }
+  function sample(id,rounds,seed){
+    describe(id);
     rounds=asInt(rounds,1,MAX_ROUNDS,'Choose 1 to 100,000 rounds.');
     seed=asInt(seed,0,4294967295,'Choose an integer seed between 0 and 4,294,967,295.');
-    const m=models[id],rng=random(seed),h=getHistory(history);
+    const m=models[id],rng=random(seed);
+    return Uint8Array.from({length:rounds},()=>Number(m.event(rng)));
+  }
+  function run(id,rounds,seed,history=''){
+    const outcomes=sample(id,rounds,seed),m=models[id],h=getHistory(history);
+    rounds=outcomes.length;
     let count=0,runL=0,longest=0;
     for(let i=0;i<rounds;i++){
-      if(m.event(rng)){count++;runL=0;}
+      if(outcomes[i]){count++;runL=0;}
       else {runL++;longest=Math.max(longest,runL);}
     }
     const observedLongest=h?longestLosses(h):null;
     return {title:m.title,assumption:m.assumption,theoretical:m.p,observed:count/rounds,
       count,longest,observedLongest,streakTail:h?lossStreakTail(h.length,observedLongest,m.p):null,trials:rounds};
   }
-  const api=Object.freeze({run});
+  const api=Object.freeze({run,sample,describe,getHistory});
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.CasinoLab=api;
 })(typeof window==='undefined'?null:window);

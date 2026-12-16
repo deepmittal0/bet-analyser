@@ -4,7 +4,7 @@ const m=JSON.parse(read('manifest.json'));
 assert.equal(m.manifest_version,3);
 assert.deepEqual(m.permissions.sort(),['sidePanel','storage']);
 assert(!m.host_permissions&&!m.content_scripts&&!m.oauth2);
-const html=read(m.side_panel.default_path),app=read('app.js');
+const html=read(m.side_panel.default_path),app=['app.js','lab.js','benchmark.js','events.js','casino.js','catalog.js','worker.js','sports.js'].map(read).join('\n');
 for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert(fs.existsSync(path.join(base,match[1])),match[1]);
 for(const match of app.matchAll(/\$\('([^']+)'\)/g))assert(html.includes('id="'+match[1]+'"'),match[1]);
 for(const [n,f] of Object.entries(m.icons)){
