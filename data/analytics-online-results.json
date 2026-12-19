@@ -1,0 +1,159 @@
+{
+  "timestamp": "2026-12-19T23:44:20.752Z",
+  "sources": {
+    "roulette": "https://www.random.org/integers/?num=1000&min=0&max=36&col=1&base=10&format=plain&rnd=new",
+    "mines": "https://www.random.org/integers/?num=1000&min=1&max=25&col=1&base=10&format=plain&rnd=new",
+    "football": "https://www.football-data.co.uk/mmz4281/2425/E0.csv",
+    "f1": "https://api.jolpi.ca/ergast/f1/2024/results/?limit=100&offset=0 (offsets 0–400)",
+    "telemetry": "https://api.openf1.org/v1/car_data?session_key=9158&driver_number=1 (09:35–09:36 UTC, FP1 Singapore 2023)"
+  },
+  "roulette": {
+    "theory": 0.4864864864864865,
+    "count": 475,
+    "n": 1000,
+    "observed": 0.475,
+    "wilson": [
+      0.44420324639933384,
+      0.5059880985299857
+    ]
+  },
+  "mines": {
+    "theory": 0.88,
+    "count": 897,
+    "n": 1000,
+    "observed": 0.897,
+    "wilson": [
+      0.8766159605900107,
+      0.9143454819323954
+    ]
+  },
+  "football": {
+    "matches": 380,
+    "cutoff": "2025-03-15",
+    "training": 221,
+    "model": {
+      "count": 99,
+      "brier": 0.6017115117223003,
+      "log": 1.0053803802317687,
+      "correct": 0.47474747474747475
+    },
+    "poisson": {
+      "count": 99,
+      "brier": 0.6022260761814447,
+      "log": 1.0049894167753992,
+      "correct": 0.45454545454545453
+    },
+    "league": {
+      "count": 99,
+      "brier": 0.6501745985474298,
+      "log": 1.0731015489464282,
+      "correct": 0.43434343434343436
+    }
+  },
+  "f1": {
+    "races": 24,
+    "training": 16,
+    "cutoff": "2024-09-15",
+    "model": {
+      "count": 8,
+      "brier": 0.7985582899032969,
+      "log": 2.0506479029424014,
+      "correct": 0.375
+    },
+    "grid": {
+      "count": 8,
+      "brier": 0.7726926772585422,
+      "log": 2.138883099259594,
+      "correct": 0.5
+    },
+    "predictionCount": 8
+  },
+  "telemetry": {
+    "samples": 220,
+    "driver": 1,
+    "maxSpeed": 282,
+    "meanSpeed": 140.00454545454545,
+    "distanceM": 2373.953055555554
+  },
+  "local": {
+    "roulette": {
+      "pocket": 0.02702702702702703,
+      "red": 0.4864864864864865,
+      "black": 0.4864864864864865,
+      "green": 0.02702702702702703,
+      "pockets": 37,
+      "signal": null,
+      "runs": 100,
+      "rounds": 1000,
+      "stats": {
+        "red": {
+          "theory": 0.4864864864864865,
+          "count": 48694,
+          "n": 100000,
+          "observed": 0.48694,
+          "wilson": [
+            0.48384258639480376,
+            0.49003841699257006
+          ]
+        },
+        "black": {
+          "theory": 0.4864864864864865,
+          "count": 48633,
+          "n": 100000,
+          "observed": 0.48633,
+          "wilson": [
+            0.4832327109192753,
+            0.4894283393338182
+          ]
+        },
+        "green": {
+          "theory": 0.02702702702702703,
+          "count": 2673,
+          "n": 100000,
+          "observed": 0.02673,
+          "wilson": [
+            0.025748328524216588,
+            0.027748032359583702
+          ]
+        }
+      }
+    },
+    "mines": {
+      "safe": 0.8571428571428571,
+      "mine": 0.14285714285714285,
+      "survival": 0.5782608695652174,
+      "hidden": 21,
+      "safeRemaining": 18,
+      "signal": null,
+      "runs": 100,
+      "rounds": 1000,
+      "stats": {
+        "next": {
+          "theory": 0.8571428571428571,
+          "count": 85667,
+          "n": 100000,
+          "observed": 0.85667,
+          "wilson": [
+            0.8544844393185944,
+            0.8588281580646646
+          ]
+        },
+        "survival": {
+          "theory": 0.5782608695652174,
+          "count": 57756,
+          "n": 100000,
+          "observed": 0.57756,
+          "wilson": [
+            0.5744955576325729,
+            0.5806184835064226
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Random.org samples are independent online random draws mapped to toy outcomes, not casino observations or a test of a gambling operator.",
+    "Football and F1 test splits are historical and small; no real-world future guarantees.",
+    "Optional telemetry is a separate practice session; no live prediction."
+  ]
+}

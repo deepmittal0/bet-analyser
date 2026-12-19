@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Bet Analyser: Probability Lab",
   "short_name": "Bet Analyser",
-  "version": "1.1.0",
-  "description": "Explore 32 probability demos, compare five offline forecasting agents, replay event histories and analyse football results.",
+  "version": "2.0.0",
+  "description": "Offline probability lab with Roulette, Mines, football and Formula 1 replay agents, simulations and local video tracking.",
   "minimum_chrome_version": "116",
   "permissions": [
     "sidePanel",

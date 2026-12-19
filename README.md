@@ -2,7 +2,33 @@
 
 # Bet Analyser
 
-A free, offline Chrome side panel for practising probability and exploring historical football forecasts. **Simulation only. No real money, live casino integration, or guaranteed predictions.**
+A free, offline Chrome side panel for practising probability, exploring historical sports forecasts and reviewing local video tracks. **Simulation only. No real money, live casino integration, or guaranteed predictions.**
+
+## Version 2.0 — Replay analytics
+
+Four new modules in the **Replay** tab combine specialist agents, exact probability, learned sports forecasts, video tracking and reproducible evaluation.
+
+- **Roulette** — European/American pocket and color probabilities, 100,000 simulated draws and an optional calibrated fixed-camera ball tracker.
+- **Mines** — interactive fictional 25-tile board, conditional probabilities and cumulative survival, with independent conditional and sequential simulations.
+- **Football** — historical Poisson/softmax ensemble, time-cutoff training, held-out comparison, remaining-time/next-goal scenario and optional YOLO video review.
+- **Formula 1** — grid and past-form softmax model, chronological backtest, driver/team history, gap projection, official-format speed telemetry and local driver portraits.
+- **Agent pipeline** — input validation, specialist analysis, evidence/abstention and reporting. Learning is local numerical modelling, with no remote LLM or betting connection.
+
+See the [Replay lab documentation](docs/replay-lab.md) for model requirements, data formats, commands, limitations and video tracking setup.
+
+### Measured public-source evaluation
+
+| Test | Observed | Reference |
+| --- | ---: | ---: |
+| 1,000 online draws mapped to roulette red | 47.50% | 48.65% theoretical |
+| 1,000 online draws mapped to first Mines safe tile | 89.70% | 88.00% theoretical |
+| English Premier League 2024/25, 99 held-out matches | 47.47% top-1, 1.0054 log loss | Poisson 45.45%, 1.0050 log loss |
+| 2024 F1, eight held-out races | 37.50% top-1, 2.0506 log loss | Grid baseline 50.00%, 2.1389 log loss |
+| OpenF1 Singapore FP1 telemetry, 220 samples | 282 km/h peak | recorded speed field |
+
+The [benchmark JSON](data/analytics-online-results.json) includes Brier scores, source URLs, sample counts, Wilson intervals and the local Monte Carlo results. Public random-number samples are not casino rounds. Sports estimates are uncalibrated for live use; F1 accuracy was worse than the grid baseline in this small test. No predictive advantage or profit was established.
+
+Actual optional video smoke tests used short research clips: football 20 sampled frames / 128 detections; F1 12 sampled frames / 12 detections at a low threshold; roulette heuristic 28 of 86 sampled frames with one candidate. These counts are not detection accuracy or identity guarantees. No original clips or model weights are redistributed.
 
 ## Install in desktop Chrome
 
@@ -56,6 +82,7 @@ node qa/catalog.cjs
 node casino.test.cjs
 node qa/agents.test.cjs
 node qa/validate.cjs
+node qa/analytics.test.cjs
 node qa/benchmark.cjs
 python3 qa/package.py
 ```

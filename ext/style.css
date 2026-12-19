@@ -61,3 +61,18 @@ tbody tr:last-child { color: var(--accent); font-weight: 700; }
   th, td { overflow-wrap: anywhere; }
   table { table-layout: fixed; }
 }
+
+/* Replay laboratory */
+nav{flex-wrap:wrap}
+nav button{flex:1 1 28%}
+#ra-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
+#ra-board button{padding:0;min-height:35px;aspect-ratio:1;background:#274036;font-size:.85rem}
+#ra-board button.safe{background:#125c42;color:#aafaad}
+#ra-board button.mine{background:#633c44;color:#ffc6cb}
+#ra-wheel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:10px}
+#ra-wheel span{font-size:.75rem;text-align:center;padding:4px 0;border-radius:4px;background:#27352f}
+#ra-wheel .red{background:#713d47}#ra-wheel .green{background:#176445}
+.ra-player{position:relative;margin-top:12px}.ra-player video{width:100%;display:block}.ra-player canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#ra-results h3,#ra-evaluation h3{font-size:1rem;margin-bottom:5px}
+.ra-trace{font-size:.83rem;color:var(--mute);padding-left:17px}
+.ra-portrait{width:92px;border-radius:10px;margin-top:8px}
