@@ -1,8 +1,61 @@
-<img src="ext/icons/128.png" width="72" alt="Bet Analyser logo">
+<div align="center">
 
-# Bet Analyser
+<img src="ext/icons/128.png" width="96" alt="Bet Analyser logo">
+
+# BET ANALYSER
+
+**Offline probability research · Sports replay analytics · Computer vision**
+
+![Version](https://img.shields.io/badge/version-2.0-24c98b?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Chrome-4285F4?style=flat-square)
+![Runtime](https://img.shields.io/badge/runtime-local-24c98b?style=flat-square)
+![Mode](https://img.shields.io/badge/mode-simulation_only-555?style=flat-square)
+
+[Installation](#install-in-desktop-chrome) · [Replay analytics](#version-20--replay-analytics) · [Architecture](#architecture) · [Benchmarks](#test-the-80-claim) · [Testing](#reproduce-and-check)
+
+</div>
+
+---
 
 A free, offline Chrome side panel for practising probability, exploring historical sports forecasts and reviewing local video tracks. **Simulation only. No real money, live casino integration, or guaranteed predictions.**
+
+## Replay showcase
+
+| Module | Analytical focus | Evidence |
+| --- | --- | --- |
+| Roulette | Exact pocket probabilities and optional ball tracking | Monte Carlo and public random samples |
+| Mines | Conditional tile probabilities and survival | Fictional board simulations |
+| Football | Historical match forecasts and YOLO review | Chronological held-out matches |
+| Formula 1 | Grid, driver form and telemetry | Historical race backtest |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Local inputs] --> B[Validation]
+    B --> C[Specialist analysis]
+    C --> D[Evidence and abstention]
+    D --> E[Local report]
+    F[Historical outcomes] --> G[Frequency]
+    F --> H[Recent 20]
+    F --> I[Transitions]
+    F --> J[Last three]
+    G --> K[Adaptive ensemble]
+    H --> K
+    I --> K
+    J --> K
+    K --> E
+```
+
+The statistical ensemble updates its weights after observed outcomes. Replay modules use separate domain-specific methods. An LLM explanation layer is a proposed concept, not a requirement or an implemented remote service.
+
+## Benchmark at a glance
+
+| 3,200 simulation runs | 3.2 million scored events | 32 teaching demos |
+| :---: | :---: | :---: |
+| 69.01% ensemble accuracy | 69.20% baseline accuracy | 50.00% balanced accuracy |
+
+The baseline outperformed the ensemble on average. These results do not establish a betting advantage.
 
 ## Version 2.0 — Replay analytics
 
