@@ -1,63 +1,104 @@
 <div align="center">
 
-<img src="ext/icons/128.png" width="96" alt="Bet Analyser logo">
+<img src="ext/icons/128.png" width="104" alt="Bet Analyser logo">
 
-# BET ANALYSER
+# Bet Analyser
 
-**Offline probability research · Sports replay analytics · Computer vision**
+**A local-first research lab for probability, sports forecasting and computer vision**
 
-![Version](https://img.shields.io/badge/version-2.0-24c98b?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Chrome-4285F4?style=flat-square)
-![Runtime](https://img.shields.io/badge/runtime-local-24c98b?style=flat-square)
-![Mode](https://img.shields.io/badge/mode-simulation_only-555?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v2.0.0-55e6a5?style=flat-square)
+![Chrome](https://img.shields.io/badge/Desktop_Chrome-Manifest_V3-4285F4?style=flat-square)
+![Runtime](https://img.shields.io/badge/Runtime-Offline-55e6a5?style=flat-square)
+![Language](https://img.shields.io/badge/JavaScript-Python-4479A1?style=flat-square)
+![Mode](https://img.shields.io/badge/Mode-Simulation_only-59636e?style=flat-square)
 
-[Installation](#install-in-desktop-chrome) · [Replay analytics](#version-20--replay-analytics) · [Architecture](#architecture) · [Benchmarks](#test-the-80-claim) · [Testing](#reproduce-and-check)
+[**Download for Chrome**](downloads/Bet-Analyser-Chrome.zip?raw=true) · [Video showcase](#video-showcase) · [Architecture](#architecture) · [Results](#measured-public-source-evaluation) · [Documentation](docs/replay-lab.md) · [Tests](#reproduce-and-check)
 
 </div>
 
 ---
 
-A free, offline Chrome side panel for practising probability, exploring historical sports forecasts and reviewing local video tracks. **Simulation only. No real money, live casino integration, or guaranteed predictions.**
+Bet Analyser is a free, offline Chrome side panel for learning about probability and evaluating models against rigorous baselines. It combines Monte Carlo experiments, historical sports forecasts, local video tracking and a transparent numerical agent pipeline.
 
-## Replay showcase
+> **Research and simulation only.** The software does not place wagers, read live casino accounts or guarantee future outcomes. Fair-game draws remain unpredictable. All estimates need evidence, and the demo overlays are illustrative.
 
-| Module | Analytical focus | Evidence |
-| --- | --- | --- |
-| Roulette | Exact pocket probabilities and optional ball tracking | Monte Carlo and public random samples |
-| Mines | Conditional tile probabilities and survival | Fictional board simulations |
-| Football | Historical match forecasts and YOLO review | Chronological held-out matches |
-| Formula 1 | Grid, driver form and telemetry | Historical race backtest |
+<div align="center">
+
+| 4 replay modules | 32 teaching models | 3.2M scored events |
+| :---: | :---: | :---: |
+| **Roulette · Football · F1 · Mines** | **5 statistical agents** | **3,200 seeded runs (v1.1)** |
+
+</div>
+
+## Video showcase
+
+Four animated previews of the project in a widescreen desktop presentation. Select a preview or its MP4 link to open the full video with its audio. These edits illustrate the research concepts and do not represent a live bookmaker integration or proof of predictive accuracy.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>01 · Roulette</h3>
+<a href="assets/demos/roulette.mp4?raw=true"><img src="assets/demos/roulette.gif" width="100%" alt="Animated roulette ball tracking and probability dashboard"></a>
+<p>Wheel motion, ball candidate tracking, fair pocket and color rates, Monte Carlo validation.</p>
+<a href="assets/demos/roulette.mp4?raw=true"><strong>Full video · MP4 ↗</strong></a>
+</td>
+<td width="50%" valign="top">
+<h3>02 · Football</h3>
+<a href="assets/demos/football.mp4?raw=true"><img src="assets/demos/football.gif" width="100%" alt="Animated football tracking, tactical overlays and forecasting dashboard"></a>
+<p>YOLO player detection, local track IDs, shot and spacing analysis, historical match estimates.</p>
+<a href="assets/demos/football.mp4?raw=true"><strong>Full video · MP4 ↗</strong></a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>03 · Formula 1</h3>
+<a href="assets/demos/formula1.mp4?raw=true"><img src="assets/demos/formula1.gif" width="100%" alt="Animated Formula 1 replay and speed telemetry dashboard"></a>
+<p>Car detection, driver metadata, historical grid model, speed telemetry and closing-gap scenarios.</p>
+<a href="assets/demos/formula1.mp4?raw=true"><strong>Full video · MP4 ↗</strong></a>
+</td>
+<td width="50%" valign="top">
+<h3>04 · Mines</h3>
+<a href="assets/demos/mines.mp4?raw=true"><img src="assets/demos/mines.gif" width="100%" alt="Animated 25-tile Mines demo with changing conditional probabilities"></a>
+<p>Fictional tile reveals, exact conditional odds, cumulative survival and independent trials.</p>
+<a href="assets/demos/mines.mp4?raw=true"><strong>Full video · MP4 ↗</strong></a>
+</td>
+</tr>
+</table>
+
+The GIFs have no audio. Full-duration MP4s are included for the four demos. The desktop dashboard presentation differs from the production side-panel layout. See [media credits](assets/README.md).
 
 ## Architecture
 
+![Original five-agent architecture graphic](assets/graphics/architecture.webp)
+
+*Original v1.1 ensemble diagram. The optional LLM explanation layer is a proposal. The current extension performs local numerical analysis without remote LLM calls.*
+
+The v2.0 Replay lab adds a separate specialist-analysis pipeline:
+
 ```mermaid
-flowchart LR
-    A[Local inputs] --> B[Validation]
-    B --> C[Specialist analysis]
-    C --> D[Evidence and abstention]
-    D --> E[Local report]
-    F[Historical outcomes] --> G[Frequency]
-    F --> H[Recent 20]
-    F --> I[Transitions]
-    F --> J[Last three]
-    G --> K[Adaptive ensemble]
-    H --> K
-    I --> K
-    J --> K
-    K --> E
+flowchart TD
+    A[Video, CSV, telemetry or demo inputs] --> B[Input validation]
+    B --> C{Replay module}
+    C --> D[Roulette and Mines probability]
+    C --> E[Football and F1 historical models]
+    D --> F[Monte Carlo and exact reference]
+    E --> G[Time-aware baseline comparison]
+    F --> H[Evidence review and abstention]
+    G --> H
+    H --> I[Local report and replay dashboard]
 ```
 
-The statistical ensemble updates its weights after observed outcomes. Replay modules use separate domain-specific methods. An LLM explanation layer is a proposed concept, not a requirement or an implemented remote service.
+| Component | Implementation |
+| --- | --- |
+| Browser application | Manifest V3, vanilla JavaScript, HTML and CSS |
+| Numerical agents | Frequency, recent window, transitions, three-outcome history, adaptive ensemble |
+| Probability engine | Seeded Monte Carlo, exact distributions, Wilson intervals |
+| Sports models | Poisson rates, fitted softmax models and chronological backtests |
+| Optional vision | Python, OpenCV and ONNX Runtime with user-supplied YOLO models |
+| Persistence | Local Chrome storage, notebook and CSV/JSON exports |
+| Validation | Node.js tests, optional Python vision tests, Chromium replay smoke test |
 
-## Benchmark at a glance
-
-| 3,200 simulation runs | 3.2 million scored events | 32 teaching demos |
-| :---: | :---: | :---: |
-| 69.01% ensemble accuracy | 69.20% baseline accuracy | 50.00% balanced accuracy |
-
-The baseline outperformed the ensemble on average. These results do not establish a betting advantage.
-
-## Version 2.0 — Replay analytics
+## Replay analytics · v2.0
 
 Four new modules in the **Replay** tab combine specialist agents, exact probability, learned sports forecasts, video tracking and reproducible evaluation.
 
@@ -81,9 +122,13 @@ See the [Replay lab documentation](docs/replay-lab.md) for model requirements, d
 
 The [benchmark JSON](data/analytics-online-results.json) includes Brier scores, source URLs, sample counts, Wilson intervals and the local Monte Carlo results. Public random-number samples are not casino rounds. Sports estimates are uncalibrated for live use; F1 accuracy was worse than the grid baseline in this small test. No predictive advantage or profit was established.
 
-Actual optional video smoke tests used short research clips: football 20 sampled frames / 128 detections; F1 12 sampled frames / 12 detections at a low threshold; roulette heuristic 28 of 86 sampled frames with one candidate. These counts are not detection accuracy or identity guarantees. No original clips or model weights are redistributed.
+Actual optional video smoke tests used short research clips: football 20 sampled frames / 128 detections; F1 12 sampled frames / 12 detections at a low threshold; roulette heuristic 28 of 86 sampled frames with one candidate. These counts are not detection accuracy or identity guarantees. The repository contains edited demonstration clips. Raw inputs and model weights are not included.
 
 ## Install in desktop Chrome
+
+![Installation guide for desktop Chrome](assets/graphics/installation.webp)
+
+*The original v1.1 installation graphic remains applicable to the v2.0 ZIP.*
 
 1. [Download the extension ZIP](downloads/Bet-Analyser-Chrome.zip?raw=true) and extract it.
 2. Open `chrome://extensions` in desktop Chrome (116 or later) and turn on **Developer mode**.
@@ -92,7 +137,10 @@ Actual optional video smoke tests used short research clips: football 20 sampled
 
 You can also download this repository as a ZIP and choose its **ext** folder in step 3. Do not select a ZIP file directly. No account, payment, API key, or Chrome Web Store install is required. Desktop Chrome extensions do not run in Chrome for iPhone.
 
-## Test the 80% claim
+## Statistical benchmark · v1.1
+
+![Historical benchmark: 3.2 million scored events and ensemble versus baseline](assets/graphics/benchmark.webp)
+
 
 Select **Games → Dice → Test 5 agents over 100 runs**. Change the game to **Cases** to see why a high raw score can be misleading. Under **Agents**, choose **Artificial pattern** to see a deliberately predictable sequence. Choose **Replay a W/L history** to score 51–2,000 completed outcomes in chronological order. Use a consistent definition of W throughout.
 
@@ -109,7 +157,7 @@ Version 1.1.0 compares five statistical agents with the known event probability 
 
 **No agent reached 80% balanced accuracy on any independent demo.** In the Blackjack example the event is a natural opening. Predicting its absence on every round gets 95,218 out of 100,000 right and misses every natural. Balanced accuracy averages the fraction of W detected and the fraction of L detected, giving this strategy 50%. Brier score averages squared probability errors. No payouts or profits are measured.
 
-### How the agents work
+### How the statistical agents work
 
 Frequency estimates the overall rate, Recent 20 uses a moving window, and the two conditional agents track what followed the last one or three events. The ensemble adapts their weights after each outcome using squared error. Probabilities of 0.5 or more count as W. Agents never receive the seed. The known base rate is a separate reference. For history replay, that reference is frozen at (first 50 W count + 1) / 52. The artificial control alternates W and L on purpose.
 
@@ -128,7 +176,7 @@ These examples use simplified events and invented parameters. See the provider�
 
 ## Reproduce and check
 
-Run from the project root with Node.js 18+ and Python 3.9+. The extension itself needs no build step.
+Run from the project root with Node.js 18+ and Python 3.10+ (optional Python vision tools). The extension itself needs no build step.
 
 ```sh
 node qa/catalog.cjs
@@ -138,6 +186,8 @@ node qa/validate.cjs
 node qa/analytics.test.cjs
 node qa/benchmark.cjs
 python3 qa/package.py
+# Optional vision tests after installing tools/requirements-vision.txt
+python3 qa/vision_test.py
 ```
 
 The catalog and benchmark commands regenerate the guide and data files. The package command rebuilds the ZIP and checks its contents against the extension files. For an optional browser integration check, run `python3 qa/browser.py` with Python Playwright and an extension-capable Chromium installed.
